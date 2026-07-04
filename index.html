@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>TABIK-Bot — Asisten Wisata Cerdas Lampung</title>
+  <meta name="description" content="TABIK-Bot adalah chatbot cerdas berbasis NLP untuk menemukan rekomendasi destinasi wisata terbaik di Lampung secara interaktif dan mudah." />
+  <meta name="keywords" content="wisata lampung, chatbot wisata, rekomendasi wisata lampung, pantai lampung, gunung lampung, way kambas, krakatau, pahawang" />
+  <meta name="author" content="TABIK-Bot Team" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="TABIK-Bot — Asisten Wisata Lampung" />
+  <meta property="og:description" content="Temukan destinasi wisata terbaik Lampung dengan chatbot NLP interaktif." />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon -->
+  <link rel="icon" href="assets/logo.png" type="image/png" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/cyber-theme.css?v=6" />
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" role="banner">
+    <a href="#" class="header-logo" aria-label="TABIK-Bot - Beranda">
+      <img src="assets/logo.png" class="logo-image" alt="TABIK-Bot Logo" />
+    </a>
+
+    <div class="header-center">
+      <div class="status-pill" role="status" aria-label="Bot aktif">
+        <div class="status-dot" aria-hidden="true"></div>
+        Bot Aktif &amp; Siap Melayani
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <div class="header-stat" title="Total destinasi wisata dalam database">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+        </svg>
+        <strong>31</strong> Destinasi
+      </div>
+      <div class="header-stat" title="Area kabupaten yang dicakup">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.5 3l-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5zM15 19l-6-2.11V5l6 2.11V19z"/>
+        </svg>
+        <strong>11</strong> Area
+      </div>
+    </div>
+  </header>
+
+  <!-- ===== MAIN LAYOUT ===== -->
+  <div class="main-layout" role="main">
+
+    <!-- ===== SIDEBAR ===== -->
+    <aside class="sidebar" role="complementary" aria-label="Navigasi cepat wisata">
+
+      <!-- Bot Info -->
+      <div class="sidebar-section">
+        <div class="bot-card">
+          <img src="assets/logo.png" class="bot-card-logo" alt="TABIK-Bot" />
+          <div class="bot-card-name">TABIK-Bot</div>
+          <div class="bot-card-sub">Asisten Wisata Lampung</div>
+          <div class="bot-card-stats">
+            <div class="bot-stat">
+              <div class="bot-stat-val">31</div>
+              <div class="bot-stat-label">Wisata</div>
+            </div>
+            <div class="bot-stat">
+              <div class="bot-stat-val">11</div>
+              <div class="bot-stat-label">Area</div>
+            </div>
+            <div class="bot-stat">
+              <div class="bot-stat-val">8</div>
+              <div class="bot-stat-label">Kategori</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pencarian Populer -->
+      <div class="sidebar-section">
+        <div class="sidebar-title">Populer</div>
+
+        <button class="quick-btn" id="btn-pantai-kalianda" data-query="pantai di Kalianda" aria-label="Cari pantai di Kalianda">
+          <span class="btn-label">Pantai di Kalianda</span>
+          <span class="btn-arrow">›</span>
+        </button>
+
+        <button class="quick-btn" id="btn-pahawang" data-query="wisata di Pesawaran" aria-label="Wisata di Pesawaran">
+          <span class="btn-label">Wisata Pesawaran</span>
+          <span class="btn-arrow">›</span>
+        </button>
+
+        <button class="quick-btn" id="btn-kiluan" data-query="pantai Teluk Kiluan" aria-label="Pantai Teluk Kiluan">
+          <span class="btn-label">Teluk Kiluan</span>
+          <span class="btn-arrow">›</span>
+        </button>
+
+        <button class="quick-btn" id="btn-krakatau" data-query="Krakatau" aria-label="Wisata Krakatau">
+          <span class="btn-label">Krakatau</span>
+          <span class="btn-arrow">›</span>
+        </button>
+
+        <button class="quick-btn" id="btn-waykambas" data-query="Wisata gajah Way Kambas" aria-label="Taman Nasional Way Kambas">
+          <span class="btn-label">Way Kambas</span>
+          <span class="btn-arrow">›</span>
+        </button>
+      </div>
+
+      <!-- Berdasarkan Jenis -->
+      <div class="sidebar-section">
+        <div class="sidebar-title">Jenis Wisata</div>
+
+        <button class="quick-btn" id="btn-semua-pantai" data-query="pantai di Lampung" aria-label="Semua pantai di Lampung">
+          <span class="btn-label">Semua Pantai</span>
+          <span class="btn-arrow">›</span>
+        </button>
+
+        <button class="quick-btn" id="btn-semua-gunung" data-query="gunung di Lampung" aria-label="Semua gunung di Lampung">
+          <span class="btn-label">Semua Gunung</span>
+          <span class="btn-arrow">›</span>
+        </button>
+
+        <button class="quick-btn" id="btn-semua-danau" data-query="danau di Lampung" aria-label="Semua danau di Lampung">
+          <span class="btn-label">Semua Danau</span>
+          <span class="btn-arrow">›</span>
+        </button>
+
+        <button class="quick-btn" id="btn-semua-airterjun" data-query="air terjun di Lampung" aria-label="Semua air terjun di Lampung">
+          <span class="btn-label">Air Terjun</span>
+          <span class="btn-arrow">›</span>
+        </button>
+
+        <button class="quick-btn" id="btn-satwa" data-query="wisata satwa dan gajah" aria-label="Wisata satwa">
+          <span class="btn-label">Wisata Satwa</span>
+          <span class="btn-arrow">›</span>
+        </button>
+
+        <button class="quick-btn" id="btn-budaya" data-query="wisata budaya Lampung" aria-label="Wisata budaya">
+          <span class="btn-label">Wisata Budaya</span>
+          <span class="btn-arrow">›</span>
+        </button>
+      </div>
+
+      <!-- Berdasarkan Area -->
+      <div class="sidebar-section">
+        <div class="sidebar-title">Area</div>
+        <div class="area-grid">
+          <button class="area-btn quick-btn" id="btn-area-kalianda" data-query="wisata di Kalianda">Kalianda</button>
+          <button class="area-btn quick-btn" id="btn-area-pesawaran" data-query="wisata di Pesawaran">Pesawaran</button>
+          <button class="area-btn quick-btn" id="btn-area-bdl" data-query="wisata di Bandar Lampung">Bandar Lampung</button>
+          <button class="area-btn quick-btn" id="btn-area-tanggamus" data-query="wisata Tanggamus">Tanggamus</button>
+          <button class="area-btn quick-btn" id="btn-area-lampungbarat" data-query="wisata Lampung Barat">Lampung Barat</button>
+          <button class="area-btn quick-btn" id="btn-area-waykambas" data-query="wisata Way Kambas">Way Kambas</button>
+          <button class="area-btn quick-btn" id="btn-area-pesisir" data-query="wisata Pesisir Barat">Pesisir Barat</button>
+          <button class="area-btn quick-btn" id="btn-area-pringsewu" data-query="wisata Pringsewu">Pringsewu</button>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- ===== CHAT AREA ===== -->
+    <section class="chat-area" aria-label="Area percakapan dengan TABIK-Bot">
+
+      <!-- Messages Container -->
+      <div id="chat-messages" role="log" aria-live="polite" aria-label="Riwayat percakapan">
+        <!-- Messages will be injected by app.js -->
+      </div>
+
+      <!-- Input Area -->
+      <div class="input-area" role="form" aria-label="Form kirim pesan">
+        <div class="input-row">
+          <span class="input-prefix" aria-hidden="true">🔍</span>
+          <textarea
+            id="chat-input"
+            placeholder="Tanya tentang wisata Lampung... contoh: 'pantai di Kalianda'"
+            rows="1"
+            aria-label="Ketik pesan kamu di sini"
+            autocomplete="off"
+            spellcheck="false"
+          ></textarea>
+          <button id="send-btn" aria-label="Kirim pesan">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"/>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+            </svg>
+          </button>
+        </div>
+        <p class="input-hint">
+          Tekan <span>Enter</span> untuk kirim · <span>Shift+Enter</span> untuk baris baru
+        </p>
+      </div>
+
+    </section>
+
+  </div><!-- /.main-layout -->
+
+  <!-- ===== WISATA DETAIL MODAL ===== -->
+  <div id="wisata-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-name">
+
+    <div class="modal-box">
+
+      <!-- Close Button -->
+      <button class="modal-close" id="modal-close-btn" aria-label="Tutup detail wisata">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+
+      <!-- Image Gallery -->
+      <div class="modal-gallery">
+        <img id="modal-img" src="" alt="Foto wisata" class="modal-main-img" />
+        <button class="gallery-nav gallery-prev" id="gallery-prev" aria-label="Foto sebelumnya">&#8249;</button>
+        <button class="gallery-nav gallery-next" id="gallery-next" aria-label="Foto berikutnya">&#8250;</button>
+        <div class="gallery-dots" id="gallery-dots"></div>
+        <div class="gallery-counter" id="gallery-counter"></div>
+      </div>
+
+      <!-- Content -->
+      <div class="modal-content">
+
+        <!-- Header -->
+        <div class="modal-header">
+          <div class="modal-title-area">
+            <div class="modal-type-badge" id="modal-type"></div>
+            <h2 class="modal-name" id="modal-name"></h2>
+            <p class="modal-location" id="modal-location"></p>
+          </div>
+          <div class="modal-rating-box" id="modal-rating-box"></div>
+        </div>
+
+        <!-- Description -->
+        <p class="modal-description" id="modal-description"></p>
+
+        <!-- Highlights -->
+        <div class="modal-section">
+          <h3>Daya Tarik Utama</h3>
+          <div class="modal-highlights" id="modal-highlights"></div>
+        </div>
+
+        <!-- Facilities -->
+        <div class="modal-section">
+          <h3>Fasilitas Tersedia</h3>
+          <div class="modal-facilities" id="modal-facilities"></div>
+        </div>
+
+        <!-- Price + Access -->
+        <div class="modal-footer-info">
+          <div class="modal-info-item" id="modal-price"></div>
+          <div class="modal-info-item" id="modal-access"></div>
+        </div>
+
+        <!-- Actions -->
+        <div class="modal-actions">
+          <button class="modal-maps-btn" id="modal-maps-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;vertical-align:middle;margin-right:6px;flex-shrink:0" aria-hidden="true">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+            </svg>
+            Lihat di Google Maps
+          </button>
+          <button class="modal-close-action" id="modal-close-action">Tutup</button>
+        </div>
+
+      </div><!-- /.modal-content -->
+    </div><!-- /.modal-box -->
+  </div><!-- /#wisata-modal -->
+
+  <!-- ===== SCRIPTS ===== -->
+  <!-- Load order penting: data → nlp → recommender → app -->
+  <script src="js/data.js?v=3"></script>
+  <script src="js/nlp.js?v=3"></script>
+  <script src="js/recommender.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+  <script src="js/fx.js?v=3"></script>
+
+</body>
+</html>
